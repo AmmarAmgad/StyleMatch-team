@@ -5,11 +5,11 @@ Upload a photo of a garment and get the most similar items from a catalogue of c
 StyleMatch is a university team project (7 members) for the course **Representation Learning in Computer Vision & Pattern Recognition**. It answers one question in two ways: *how should a clothing photo be turned into numbers, so that similar garments get similar numbers?*
 
 1. **Classical computer vision**: features designed by hand (colour histograms, HOG, edges, SIFT with a bag of visual words, RANSAC). **Finished, with a working API.**
-2. **A CNN**: a torchvision ResNet fine-tuned on our data. **Not started yet.**
+2. **A CNN**: a torchvision ResNet fine-tuned on our data. **Code finished; the training on the real photos still has to be run.**
 
 Both are compared on the same photos with Recall@K.
 
-> **Continuing this project?** Read sections [1](#1-start-here), [2](#2-status-and-what-remains), [14](#14-guide-for-member-7-web-interface), [15](#15-guide-for-member-6-resnet) and [16](#16-the-final-test) first. Sections 7 to 12 explain every finished part, what was tried, what failed, and why each decision was made.
+> **Continuing this project?** Read sections [1](#1-start-here), [2](#2-status-and-what-remains), [14](#14-member-7-web-interface), [15](#15-member-6-resnet) and [16](#16-the-final-test) first. Sections 7 to 12 explain every finished part, what was tried, what failed, and why each decision was made.
 
 ---
 
@@ -28,8 +28,8 @@ Both are compared on the same photos with Recall@K.
 11. [Member 4: features and visual words](#11-member-4-features-and-visual-words)
 12. [Member 5: matching, RANSAC, ranking and API](#12-member-5-matching-ransac-ranking-and-api)
 13. [All results in one place](#13-all-results-in-one-place)
-14. [Guide for Member 7: web interface](#14-guide-for-member-7-web-interface)
-15. [Guide for Member 6: ResNet](#15-guide-for-member-6-resnet)
+14. [Member 7: web interface](#14-member-7-web-interface)
+15. [Member 6: ResNet](#15-member-6-resnet)
 16. [The final test](#16-the-final-test)
 17. [Repository map](#17-repository-map)
 18. [Reproducing everything, in order](#18-reproducing-everything-in-order)
@@ -89,13 +89,13 @@ One stage at a time: a clear request, an actual run, a report with numbers *and 
 | 3 | *(name)* | Segmentation: Gaussian blur, Canny, morphology | Done |
 | 4 | *(name)* | SIFT, HOG, edges, colour, bag of visual words | Done |
 | 5 | *(name)* | Ratio test, RANSAC, ranking, backend API | Done |
-| 6 | *(name)* | Fine-tune a pretrained ResNet, compare | **To do** |
-| 7 | *(name)* | Web interface | **To do** |
+| 6 | *(name)* | Fine-tune a pretrained ResNet, compare | **Code done, training to run** (section 15) |
+| 7 | *(name)* | Web interface | Done |
 
 **Recommended order for the remaining work**
 
-1. **Web interface (Member 7).** It can start now: the classical API is complete. The evaluation form gives the interface its own mark ("working, connected to the CV model, easy to use").
-2. **ResNet (Member 6).** Can run in parallel. It plugs into the same API.
+1. **Train the ResNet (Member 6):** run [`notebooks/train_resnet_colab.ipynb`](notebooks/train_resnet_colab.ipynb) on Google Colab, then write the results into sections 13 and 15.
+2. **Try the web interface (Member 7)** with the real catalogue and a few real photos.
 3. **Final test**, once, after every decision is fixed.
 4. **Report and discussion.** A large share of each student's mark is explaining their own part and answering questions.
 
@@ -281,19 +281,27 @@ You can also copy `data/features/demo_catalogue.joblib` from a team member. The 
 .venv\Scripts\python -m api.main
 ```
 
-Wait for `Uvicorn running on http://127.0.0.1:8000`, then open <http://127.0.0.1:8000/docs>. Choose **POST /search**, **Try it out**, and upload
+Wait for `Uvicorn running on http://127.0.0.1:8000`, then open <http://127.0.0.1:8000> for the web interface. To try the API directly, open <http://127.0.0.1:8000/docs>. Choose **POST /search**, **Try it out**, and upload
 
 `data\subset\val_query\WOMEN\Pants\id_00001435\02_3_back.jpg` with `x1=85, y1=1, x2=164, y2=236`.
 
 The first result should be `id_00001435`. To see its photo, put `http://127.0.0.1:8000` before the returned `photo_url`. Stop the server with Ctrl+C.
 
-**7. Run the tests**
+**7. Without the dataset: use the demo package**
+
+The Colab notebook (section 15) also makes `demo_data.zip`: both catalogues, the trained ResNet and the photos the app shows. Extract it in the project folder after step 2 and continue with step 6. Steps 3 to 5 are then not needed. For the ResNet search, also install PyTorch:
+
+```bat
+.venv\Scripts\python -m pip install -r requirements-resnet.txt
+```
+
+**8. Run the tests**
 
 ```bat
 .venv\Scripts\python -m pytest tests -q
 ```
 
-At handover all 92 tests passed. Tests that need the datasets are skipped without them.
+At handover of stage 5B all 92 tests passed. Tests that need the datasets are skipped without them.
 
 ---
 
@@ -693,43 +701,72 @@ Phone orientation (EXIF) is corrected. JPEG, PNG and WebP up to 10 MB are accept
 | Final classical system, automatic crop | In-shop validation | R@1 0.560, R@10 0.777; cross-variant R@10 0.441 |
 | Cross-variant R@10, other colour in the same view / not | In-shop validation | 0.708 / 0.453 |
 | Search time | 8,484 photos | about 0.2 s |
-| ResNet | | **not done** |
+| ResNet | In-shop validation | **not trained yet**, no numbers |
 | Official test | | **not done** |
 
 Validation numbers are *development* numbers. The final numbers come from section 16.
 
 ---
 
-## 14. Guide for Member 7: web interface
+## 14. Member 7: web interface
 
-You can start immediately: the API is finished and documented in [`docs/API.md`](docs/API.md), with example code, every field and every error.
+Start the server (`.venv\Scripts\python -m api.main`) and open <http://127.0.0.1:8000>. The API serves the page itself, so no second server is needed. The interface is plain HTML, CSS and JavaScript in [`web/`](web/), without libraries.
 
-**Build, in this order**
+**How it is used**
 
-1. Upload a photo and show it.
-2. Call `POST /search` and show the results as cards: photo, item ID, category, in ranked order.
-3. **Let the user mark the garment with a box.** This is the most important feature: Recall@1 rises from 0.560 to 0.751 on validation. Make it an obvious step ("Mark the garment you are looking for"), not a hidden option.
-4. A **rotate** button, 90° per click. Clear the box after each turn.
-5. Draw the box that was used, and show the predicted garment type as information.
-6. Clear messages for every error (`detail` in the answer), and a "searching" state.
-7. When the ResNet is ready: a switch between **Classical** and **ResNet**, so both can be compared on the same photo.
+1. Choose a photo or drop one on the page.
+2. Drag a box around the garment. The box can be moved, resized at its corners, and also controlled with the keyboard (arrow keys, Shift and arrow keys, Delete). This step matters most: Recall@1 rises from 0.560 to 0.751 on validation.
+3. *Rotate 90°* turns the photo and removes the box, because it belonged to the old orientation.
+4. *Search* shows 12 items in ranked order. A click on a card shows it next to the searched garment.
+5. Without a box the system chooses one, draws it and asks whether it is the right garment.
+6. *Classical* / *ResNet* switches between the two approaches for the same photo and the same box. ResNet is grey until its model exists.
 
-**Take care**
+**How [`web/app.js`](web/app.js) works**
 
-- Box coordinates are pixels of the *original photo after rotation*, not of the smaller picture on the screen.
-- Open the page from a local web server; a page opened by double-click is refused by the browser's CORS rules.
-- `score` is not a percentage and can be negative.
-- Plain HTML, CSS and JavaScript are enough. No accounts, database or deployment are needed, and the dataset photos must not be published online.
+- **Coordinates.** The box is always stored in pixels of the photo *after rotation*, as the API expects. Only `photoPoint` (screen to photo) and `drawBox` (photo to screen) convert.
+- **One pointer handler** draws, moves and resizes. When a corner is pulled, the opposite corner stays fixed.
+- **Late answers.** Every search has a number. If the photo or box changes while the server is working, the old answer is ignored.
+- **Switching methods.** Answers are kept until the photo or box changes, so switching back needs no new search. An automatic box is not sent back as a manual one, so both methods start from the same automatic crop.
+- **Honest labels.** The score is not shown as a percentage. Only "strong" and "medium" matches are labelled, and never as "same item". The garment type is called a guess.
+- Text from the server is inserted with `textContent`, never as HTML.
 
-**For the demonstration:** use photos from `data/subset/val_query/`, with a box. A convincing moment: search with a photo turned by 90° (it fails), press *rotate*, search again.
+**For the demonstration:** use photos from `data/subset/val_query/`, with a box. A convincing moment: search with a photo turned by 90° (it fails), press *Rotate* until it is upright, search again.
 
 ---
 
-## 15. Guide for Member 6: ResNet
+## 15. Member 6: ResNet
+
+> **Status: the code is finished, the training is not.** Everything was run from start to end on made-up drawings of clothes, to check that it works. Those numbers mean nothing and are not in this repository. The real numbers appear after the notebook has been run.
 
 ### The task
 
 Fine-tune a **torchvision** ResNet with ImageNet weights and compare **three systems** on the same photos: the classical system, the pretrained ResNet *without* fine-tuning, and the fine-tuned ResNet. Models from Hugging Face are not allowed.
+
+### Run it
+
+Open [`notebooks/train_resnet_colab.ipynb`](notebooks/train_resnet_colab.ipynb) in Google Colab with a GPU and follow its first cell. It prepares the data, trains, compares, and packs `demo_data.zip` for the web app. Afterwards:
+
+1. Copy `results.csv`, `robustness.csv`, `tuning.csv` and the two charts from the Drive folder `stage6` to `results/stage6/`.
+2. Write the numbers into section 13 and explain them here, whatever they are.
+
+On a computer with the dataset and an NVIDIA card the same scripts work without Colab: section 18.
+
+### How it works
+
+1. **Crops** (`stage6_prepare.py`): the same annotated boxes and the same `crop_garment` as in the classical system, stored in one zip file as JPEG (quality 95).
+2. **Network** ([`stylematch/cnn.py`](stylematch/cnn.py)): ResNet-18 without its last layer. A crop is padded with white to a square, resized to 224 x 224 and becomes 512 numbers, the *embedding*. Its length is set to 1, so a dot product of two embeddings is their cosine similarity.
+3. **Training** (`stage6_train.py`): classification, one class per training item (`load_vocabulary_data()`: no tuning and no validation item). The score of a class is the cosine similarity with that class, divided by a temperature of 0.05. Zhai and Wu (2018) found this approach competitive on several retrieval datasets, including In-shop, and it is easier to explain than triplet loss.
+4. **Augmentation**: random flip, rotation, shift and scale. Three runs are compared:
+
+   | Run | Rotation | Colour changes |
+   |---|---|---|
+   | `small_rotation` | up to 15° | no |
+   | `small_rotation_colour` | up to 15° | yes |
+   | `full_rotation_colour` | up to 180° | yes |
+
+5. **Choice**: after every epoch the tuning set is searched. The best epoch of the best run becomes the model, with the same score as in stages 4 and 5: the mean of standard Recall@1 and cross-variant Recall@10.
+6. **Report** (`stage6_evaluate.py`): both networks on validation, with annotated and automatic crops, next to the stored classical results, and the rotation test on the same 200 queries. If the data is not the real validation set, the script says so and leaves the classical numbers out.
+7. **Web app** (`stage6_catalogue.py`): the embeddings of the demo catalogue. The model and its catalogue carry the same identity number; a wrong pair is refused.
 
 ### The numbers to compare with (validation, annotated boxes)
 
@@ -738,22 +775,10 @@ Fine-tune a **torchvision** ResNet with ImageNet weights and compare **three sys
 | Colour baseline | 0.767 | 0.903 | 0.071 | 0.252 |
 | Classical, final | 0.751 | 0.916 | 0.383 | 0.636 |
 
-### Recommended steps
+### Say this openly
 
-1. **Pretrained ResNet-18, no training.** Remove the last layer, use its 512 numbers as the embedding, compare with cosine similarity. This tests your evaluation code and gives the second system.
-2. **Fine-tune by classification:** the classes are the training `item_id`s. Afterwards remove the classifier and use the embedding. Zhai and Wu (2018) found this approach competitive on several retrieval datasets, including In-shop, and it is much easier to explain than triplet loss. Triplet loss is optional.
-3. **Augmentation with 2D transformations**, as the proposal says: rotation, scaling, translation, and horizontal flips. Colour jitter is worth testing, because it may help across colour variants.
-4. Choose settings on the **tuning** set, report on **validation**, both metrics.
-5. Only if time allows: ResNet-50.
-
-### Fairness
-
-- Crop with `crop_garment` from [`stylematch/crop.py`](stylematch/crop.py), the same boxes as the classical system.
-- The same queries and gallery: `load_metadata("val_query")` and `load_metadata("val_gallery")`; for tuning, `load_tuning()`.
-- **Train on `load_vocabulary_data()`** (3,145 items) while you are choosing settings: it contains neither tuning nor validation items. `load_full_training()` contains the tuning items, so training on it would spoil your tuning results.
-- Measure with `both_recalls(similarity, queries, gallery)` from [`stylematch/search.py`](stylematch/search.py). It returns the standard recalls, the cross-variant recalls and the number of queries used.
-- Classification accuracy on training items is *not* the result. Recall@K on unseen items is.
-- Repeat the rotation test with `scripts/stage5_robustness.py` as a model: training with rotations may well beat the classical system there.
+- The demo catalogue contains items the network was trained on. It is for the demonstration; the measured results come from validation, whose items it has never seen.
+- Classification accuracy on training items is *not* the result.
 
 ### Hardware
 
@@ -770,19 +795,9 @@ A 4 GB card is enough for ResNet-18 with small batches (start with 32), mixed pr
 
 Use a separate environment. Without a suitable card, use Google Colab: the prepared crops are small, so there is no need to upload the whole dataset. Keep the training script standalone, with paths as arguments.
 
-### Connecting it to the API
+### Connection to the API
 
-Write one function in [`api/methods.py`](api/methods.py) with the same input and output as `classical`, and put it in `METHODS` in place of `None`:
-
-```python
-def resnet(image, box, k):
-    """Same input and output as `classical`."""
-    ...
-
-METHODS = {"classical": classical, "resnet": resnet}
-```
-
-Nothing else in the API has to change. Compute the embeddings of the demo catalogue once and save them in `data/features/`. `inliers` may be `None`.
+`resnet` in [`api/methods.py`](api/methods.py) has the same input and output as `classical`. At server start `start_resnet` switches it on if the model, its catalogue and PyTorch are there; otherwise the app offers the classical search only. `inliers` is always `None`, because RANSAC is not used.
 
 ---
 
@@ -798,7 +813,8 @@ Nothing else in the API has to change. Compute the embeddings of the demo catalo
 
 **Before you start**
 
-- There is no script for this yet. `scripts/stage4_evaluate.py` (`compute`) and `scripts/stage5_evaluate.py` contain everything you need to build one. Try it on validation first: it must reproduce the numbers in section 12.
+- The script is `scripts/stage8_final_test.py`. **It has not been run on the official photos.** First run it with `--set validation`: it must repeat the numbers in sections 12 and 15. The ResNet may differ in the third decimal, because section 15 reads the crops from JPEG copies.
+- Then run `--set official --everything-is-fixed`. The script writes the settings down first, saves every finished part, and refuses to run a finished test again.
 - **Memory:** the features of 8,484 photos take about 1 GB, so all 26,830 photos would need roughly 3 GB. Work in parts.
 - **Time:** checking 50 candidates for each of the 14,218 queries with RANSAC may take an hour or more. Time 100 queries first. Do not quietly reduce the number of queries.
 - Expect lower numbers than on validation, because the gallery is about nine times larger (section 12.5).
@@ -827,11 +843,15 @@ StyleMatch/
 │   ├── bovw.py             visual words, tf-idf, inverted index
 │   ├── search.py           combining, shortlist, re-ranking
 │   ├── matching.py         ratio test and RANSAC
+│   ├── cnn.py              ResNet: embeddings and search
+│   ├── crops.py            one zip file with all garment crops for the training
 │   └── pipeline.py         search(): the complete classical system
 ├── api/                    FastAPI application
 │   ├── main.py             endpoints
 │   ├── photo.py            upload checks, orientation
-│   └── methods.py          search methods; the ResNet goes here
+│   └── methods.py          search methods: classical and ResNet
+├── web/                    web interface: index.html, style.css, app.js
+├── notebooks/              the ResNet training on Google Colab
 ├── scripts/                experiments, named after their stage
 ├── tests/                  automatic tests
 ├── splits/                 fixed lists of photos for tuning, CCP and Penn-Fudan
@@ -842,7 +862,7 @@ StyleMatch/
 └── outputs/                NOT in the repository: figures with dataset photos, logs
 ```
 
-Stages and members: stage 1 = Member 1; 2a and 2b = Member 2; 3 = Member 3; 4 = Member 4; 5 and 5b = Member 5.
+Stages and members: stage 1 = Member 1; 2a and 2b = Member 2; 3 = Member 3; 4 = Member 4; 5 and 5b = Member 5; 6 = Member 6; 7 = Member 7.
 
 | Model file | Content | Made by |
 |---|---|---|
@@ -897,6 +917,19 @@ python -u scripts\stage5b_catalogue.py build
 python -u scripts\stage5b_catalogue.py report
 python scripts\stage5b_match_strength.py
 python scripts\stage5b_live_test.py
+
+:: Member 6 (needs PyTorch; training needs a GPU)
+python -u scripts\stage6_prepare.py
+python -u scripts\stage6_train.py
+python -u scripts\stage6_evaluate.py
+python -u scripts\stage6_catalogue.py
+
+:: The final test (section 16): validation first, official ONCE at the very end
+python -u scripts\stage8_final_test.py --set validation
+python -u scripts\stage8_final_test.py --set official --everything-is-fixed
+
+:: Member 7
+python scripts\stage7_bundle.py             :: optional: the package for a computer without the dataset
 ```
 
 `python` stands for the Python of your environment (`.venv\Scripts\python`). Small differences in the last digits are normal: k-means and rounding differ between computers. **Never regenerate the files in `splits/`**, or old and new results can no longer be compared.
@@ -970,7 +1003,8 @@ These are useful in the discussion: they show how the results were checked.
 | Subset numbers differ | use `--items 1000 --val-items 400`; rename an old `data/subset` first |
 | API does not start, catalogue missing | build it: section 5, step 5 |
 | `/docs` page is empty | it loads its design from the internet; the API works without it |
-| Page cannot reach the API | open the page from `http://localhost:...`, not as a file |
+| Page cannot reach the API | start the server and open <http://127.0.0.1:8000>; do not open `index.html` as a file |
+| "ResNet" is grey in the page | the model, its catalogue or PyTorch is missing: the server window says which |
 | Upload refused (415) | iPhone HEIC photos are not supported: use JPEG, PNG or WebP |
 | Warnings about the scikit-learn version | install the versions in `requirements.txt`, or retrain (section 18) |
 | "no kernel image" or "not compatible" in PyTorch | older card: section 15 |
@@ -1001,6 +1035,16 @@ These are useful in the discussion: they show how the results were checked.
 **What are hard negatives?** The detector's own mistakes on training photos, shown to it again as "not a person".
 
 **How do you know you did not overfit?** Settings were chosen on tuning items and reported on other items. For the combination the results stay close: cross-variant Recall@10 is 0.637 on tuning and 0.623 on validation, standard Recall@1 0.776 and 0.739. The official test has not been touched.
+
+**How is the ResNet trained?** Every training item is a class, and the network learns to recognise the item. Then we remove the classifier and keep the 512 numbers before it. Photos of the same garment get similar numbers, also for garments the network has never seen.
+
+**Why not show the classification accuracy?** The items in the search are not among the training classes. Only Recall@K on unseen items answers our question.
+
+**Why cosine similarity?** It compares the direction of two embeddings and ignores their length. In training we use the same comparison, so training and search fit together.
+
+**Why augmentation?** Most items have only a few photos. Turning, moving and resizing them gives the network more variety and teaches it that a turned shirt is the same shirt. Colour changes stop it from relying on colour alone.
+
+**How does the box get from the screen to the model?** The page stores it in pixels of the original photo after rotation and only converts it for drawing. The server cuts it out with the same crop function that was used for the catalogue.
 
 **What would you improve first?** Garment localisation: the step from the automatic crop to a good box is worth more than anything else (0.560 to 0.751).
 

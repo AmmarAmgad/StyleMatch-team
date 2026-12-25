@@ -56,7 +56,7 @@ def small():
 
 def test_health(client):
     answer = client.get("/health").json()
-    assert answer["status"] == "ok" and answer["methods"] == ["classical"]
+    assert answer["status"] == "ok" and answer["methods"][0] == "classical"
     assert answer["catalogue"]["photos"] >= answer["catalogue"]["items"] > 3000
 
 
@@ -186,7 +186,8 @@ def test_bad_parameters(client, small, field, value):
     check(post(client, small, **{field: value}), 422, field)
 
 
-def test_resnet_is_not_available_yet(client, small):
+def test_resnet_without_a_model(client, small, monkeypatch):
+    monkeypatch.setitem(METHODS, "resnet", None)
     check(post(client, small, method="resnet"), 501, "not available yet")
 
 
@@ -207,6 +208,13 @@ def test_no_other_file_can_be_reached(client, path):
 
 def test_validation_query_photos_are_not_served(client):
     assert not {r["path"] for r in load_metadata("val_query")} & main.app.state.photos
+
+
+def test_web_interface_is_served(client):
+    page = client.get("/")
+    assert page.status_code == 200 and "StyleMatch" in page.text
+    for file in ("app.js", "style.css"):
+        assert client.get(f"/{file}").status_code == 200
 
 
 def test_cors_allows_only_a_local_front_end(client):

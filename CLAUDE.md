@@ -2,11 +2,11 @@
 
 University team project (7 members), course "Representation Learning in Computer Vision & Pattern Recognition".
 A web app: the user uploads a photo, the system returns the most similar clothing items from a catalogue.
-Two approaches are compared with Recall@K: a classical pipeline (finished, with an API) and a fine-tuned CNN (not started).
+Two approaches are compared with Recall@K: a classical pipeline (finished, with an API) and a fine-tuned CNN (code finished, not trained on the real data yet).
 
 **`README.md` tells the full story:** installation, every part, all results, decisions, and the guides for Members 6 and 7. Read it first. This file holds the short working rules. If the two disagree, stop and ask.
 
-**Status:** stages 1 to 5B are finished. To do: ResNet (stage 6), web interface (stage 7), then the final test, once.
+**Status:** stages 1 to 5B and 7 (web interface, `web/`) are finished. Stage 6 (ResNet) is written and was tried on made-up photos only: there is NO real ResNet result yet. To do: run `notebooks/train_resnet_colab.ipynb`, copy its results to `results/stage6/`, then the final test, once.
 
 ## How to work with me
 - Talk to me in English. Code, comments and file names stay in English.
@@ -189,8 +189,8 @@ User photo -> the user's box, or `find_region` (`stylematch/region.py`) and a ce
 | 6 | ResNet fine-tuning with 2D-transformation augmentation, and the three-way comparison | 6 | Stage 1 |
 | 7 | Web front end, integration, optional in-house end-to-end test | 7 | Stage 1 for a first version |
 
-- Stages 1 to 5 are finished. The front end can connect to the finished API (`docs/API.md`).
-- The final test runs once, after all decisions are fixed. An in-house test, if done, is a separate section of the report.
+- Stages 1 to 5 and 7 are finished; the API serves the front end at http://127.0.0.1:8000. Stage 6: README.md, section 15.
+- The final test (`scripts/stage8_final_test.py`, not run yet) runs once, after all decisions are fixed. Never start it with `--set official` without the user's explicit yes. An in-house test, if done, is a separate section of the report.
 
 ## Licensing
 - The code is meant for a public GitHub repository. Never commit dataset photos, figures that show them, `data/` or `outputs/`. Look at every new image before adding it to `results/`.

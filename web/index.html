@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StyleMatch: clothing visual search</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>StyleMatch</h1>
+  <p id="server" role="status">Connecting to the server…</p>
+</header>
+
+<main>
+  <!-- Left: the user's photo -->
+  <section id="query" aria-labelledby="query-title">
+    <h2 id="query-title">Find clothes like yours</h2>
+
+    <label id="drop" class="drop">
+      <input id="file" type="file" accept="image/jpeg,image/png,image/webp">
+      <strong>Choose a photo</strong>
+      <span>or drop one here. JPEG, PNG or WebP, up&nbsp;to&nbsp;10&nbsp;MB.</span>
+    </label>
+
+    <div id="editor" hidden>
+      <p id="hint" class="hint"></p>
+      <div id="stage">
+        <canvas id="photo" aria-label="Your photo"></canvas>
+        <!-- The garment box. It is an HTML element, so it can be dragged and also moved with the keyboard. -->
+        <div id="box" tabindex="0" role="group" hidden
+             aria-label="Garment box. Arrow keys move it, Shift and arrow keys resize it, Delete removes it.">
+          <i data-corner="nw"></i><i data-corner="ne"></i><i data-corner="sw"></i><i data-corner="se"></i>
+        </div>
+      </div>
+      <div class="tools">
+        <button type="button" id="rotate">Rotate 90°</button>
+        <button type="button" id="toggle-box">Add a box</button>
+        <button type="button" id="change">Change photo</button>
+      </div>
+
+      <fieldset id="methods">
+        <legend>Search method</legend>
+        <label><input type="radio" name="method" value="classical" checked><span>Classical</span></label>
+        <label><input type="radio" name="method" value="resnet" disabled><span>ResNet</span></label>
+      </fieldset>
+      <p id="method-note" class="note" hidden>ResNet appears here once its model has been trained.</p>
+
+      <button type="button" id="search" class="primary">Search</button>
+    </div>
+
+    <p id="error" class="error" role="alert" hidden></p>
+  </section>
+
+  <!-- Right: the answer -->
+  <section id="answer" aria-labelledby="answer-title" aria-live="polite">
+    <h2 id="answer-title">Results</h2>
+    <p id="summary" class="note">The most similar items will appear here.</p>
+    <ol id="results"></ol>
+  </section>
+</main>
+
+<!-- A closer look: the searched garment next to one result -->
+<dialog id="compare" aria-labelledby="compare-title">
+  <h2 id="compare-title"></h2>
+  <div class="pair">
+    <figure><canvas id="compare-query"></canvas><figcaption>Your garment</figcaption></figure>
+    <figure><img id="compare-photo" alt=""><figcaption id="compare-caption"></figcaption></figure>
+  </div>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

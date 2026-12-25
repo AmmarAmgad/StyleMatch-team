@@ -2,7 +2,7 @@
 
     .venv\\Scripts\\python -m api.main
 
-Then open http://127.0.0.1:8000/docs in the browser.
+Then open http://127.0.0.1:8000 for the web interface, or http://127.0.0.1:8000/docs to try the API.
 """
 import logging
 import time
@@ -15,9 +15,10 @@ from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from starlette.formparsers import MultiPartParser
 
-from api.methods import CATALOGUE, METHODS, match_strength
+from api.methods import CATALOGUE, METHODS, match_strength, start_resnet
 from api.photo import MAX_BYTES, read_photo
 from stylematch import person, pipeline
 from stylematch.data import photo_file
@@ -32,6 +33,7 @@ async def load_everything(app):
     """Runs once at startup, so the first search is as fast as the others."""
     gallery, _ = pipeline.load_catalogue(CATALOGUE)
     pipeline.load_model(), pipeline.load_garment_model(), person.load_detector()
+    start_resnet()
     app.state.photos = {r["path"] for r in gallery["records"]}
     app.state.items = len({r["item_id"] for r in gallery["records"]})
     yield
@@ -78,7 +80,7 @@ def search(file: Annotated[UploadFile, File(description="JPEG, PNG or WebP, at m
            x1: Coordinate = None, y1: Coordinate = None, x2: Coordinate = None, y2: Coordinate = None,
            rotate: Annotated[int, Form(description="Turn the photo clockwise: 0, 90, 180 or 270")] = 0,
            k: Annotated[int, Form(ge=1, le=50, description="Number of items")] = 10,
-           method: Annotated[str, Form(description="classical (resnet is not available yet)")] = "classical"):
+           method: Annotated[str, Form(description="classical, or resnet if /health lists it")] = "classical"):
     if method not in METHODS:
         raise HTTPException(422, f"method must be one of: {', '.join(METHODS)}.")
     if METHODS[method] is None:
@@ -124,6 +126,10 @@ def photo(path: str):
     if path not in app.state.photos:
         raise HTTPException(404, "There is no such catalogue photo.")
     return FileResponse(photo_file(path))
+
+
+# The web interface (folder web/). Last, because "/" would otherwise catch the addresses above.
+app.mount("/", StaticFiles(directory=pipeline.ROOT / "web", html=True), name="web")
 
 
 if __name__ == "__main__":

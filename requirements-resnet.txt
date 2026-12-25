@@ -1,0 +1,5 @@
+# Only for the ResNet (Member 6): training, evaluation and the ResNet search in the web app.
+# Install after requirements.txt. Without these two, the app offers the classical search only.
+# For an NVIDIA card, choose the command for your card on pytorch.org (README.md, section 15).
+torch
+torchvision

@@ -1,4 +1,4 @@
-# StyleMatch API (for Member 7)
+# StyleMatch API
 
 The API runs on your own computer only (`127.0.0.1`). It needs the `data/` and `models/` folders.
 
@@ -17,13 +17,15 @@ If the catalogue file is missing: `python -u scripts/stage5b_catalogue.py build`
 
 **Try it without a front end:** open http://127.0.0.1:8000/docs, open `POST /search`, click "Try it out", choose a file, click "Execute". That page loads its design from the internet, so it needs a connection; the API itself does not.
 
-Your front end must be opened from a local web server (`http://localhost:...` or `http://127.0.0.1:...`, any port). A page opened by double-click (`file://`) is refused by the browser's CORS rules.
+The web interface in `web/` is served by the API itself at http://127.0.0.1:8000. Any other front end must be opened from a local web server (`http://localhost:...` or `http://127.0.0.1:...`, any port). A page opened by double-click (`file://`) is refused by the browser's CORS rules.
 
 ## GET /health
 
 ```json
-{"status": "ok", "catalogue": {"items": 3945, "photos": 8484}, "methods": ["classical"]}
+{"status": "ok", "catalogue": {"items": 3945, "photos": 8484}, "methods": ["classical", "resnet"]}
 ```
+
+`methods` lists what can be used now. `resnet` is missing until its model, its catalogue and PyTorch are there (README.md, section 15).
 
 ## POST /search
 
@@ -35,7 +37,7 @@ Send a form (`multipart/form-data`):
 | `x1`, `y1`, `x2`, `y2` | no | the garment box: all four or none. Without it the crop is automatic |
 | `rotate` | no | turn the photo clockwise: 0 (default), 90, 180, 270 |
 | `k` | no | number of items, 1 to 50 (default 10) |
-| `method` | no | `classical` (default). `resnet` is not available yet |
+| `method` | no | `classical` (default) or `resnet`, if `/health` lists it |
 
 **The box is in pixels of the photo after rotation**, not of the smaller picture on the screen. The server applies the phone's EXIF orientation first, then `rotate`. Browsers also apply EXIF, so `naturalWidth` and `naturalHeight` of an `<img>` fit when `rotate` is 0. For 90 and 270 swap them.
 
@@ -82,7 +84,7 @@ Answer (real example, `outputs/stage5b/manual_box.json`, shortened to one item):
 - `crop`: `automatic` or `manual`. `route`: `plain background`, `person`, `no person` or `manual box`.
 - `garment_type`: a guess, for information only (accuracy 0.55 on validation). It filters nothing.
 - `score`: **not a percentage**, and it can be negative. Higher is better within one search. Do not show it as "% similar".
-- `inliers`: points that agree on one rotation, scale and shift. `null`: this photo was not checked.
+- `inliers`: points that agree on one rotation, scale and shift. `null`: this photo was not checked. With `resnet` it is always `null`, and `score` is the cosine similarity (-1 to 1).
 - `match_strength`: `strong` (15 or more inliers), `medium` (8 to 14), `weak` (4 to 7), `none`. **`none` does not mean wrong**: most correct photos have no inliers, above all plain clothes. **`strong` is not a proof either**: among the results of 200 validation queries, 12 of 19 `strong` and 25 of 50 `medium` ones were the correct item. The matched points can lie on the same person's tattoos. So write "strong visual match", never "same item", and show nothing for `weak` and `none`.
 - Each item appears once, with its best photo.
 
@@ -102,7 +104,7 @@ Every error is JSON with one sentence: `{"detail": "rotate must be 0, 90, 180 or
 | 415 | empty file, not a readable JPEG/PNG/WebP, or a damaged image |
 | 422 | no file; box incomplete, empty, outside the photo or under 8 pixels; `k` not 1 to 50; wrong `rotate` or `method`; photo under 32 pixels on a side or more than 10 times longer than wide |
 | 500 | internal error; the details are only in the server window |
-| 501 | `method=resnet`, not available yet |
+| 501 | `method=resnet`, but its model is not there |
 
 A box that is partly outside the photo is cut to the photo. Check the 10 MB limit in the front end too, so the user gets the message before uploading. iPhone HEIC photos are not accepted.
 
