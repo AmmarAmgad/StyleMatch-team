@@ -2,11 +2,11 @@
 
 University team project (7 members), course "Representation Learning in Computer Vision & Pattern Recognition".
 A web app: the user uploads a photo, the system returns the most similar clothing items from a catalogue.
-Two approaches are compared with Recall@K: a classical pipeline (finished, with an API) and a fine-tuned CNN (code finished, not trained on the real data yet).
+Two approaches are compared with Recall@K: a classical pipeline (finished, with an API) and a fine-tuned CNN (finished).
 
 **`README.md` tells the full story:** installation, every part, all results, decisions, and the guides for Members 6 and 7. Read it first. This file holds the short working rules. If the two disagree, stop and ask.
 
-**Status:** stages 1 to 5B and 7 (web interface, `web/`) are finished. Stage 6 (ResNet) is written and was tried on made-up photos only: there is NO real ResNet result yet. To do: run `notebooks/train_resnet_colab.ipynb`, copy its results to `results/stage6/`, then the final test, once.
+**Status:** stages 1 to 5B and 7 (web interface, `web/`) are finished. Stage 6 (ResNet) is trained and measured on validation: README.md section 15, `results/stage6/`. Do not tune it further on validation. To do: the final test, once.
 
 ## How to work with me
 - Talk to me in English. Code, comments and file names stay in English.
@@ -136,6 +136,11 @@ The tables and charts are in `results/`; new runs write to `outputs/` (git-ignor
 - Rotation test, 200 queries, final system, standard Recall@1: original 0.775, 15 deg 0.405, 45 deg 0.150, 90 deg 0.275, 180 deg 0.670, 0.5x 0.740, 1.5x 0.765. The system handles resizing, but NOT rotation: do not claim that it does.
 - Limits: few inliers prove little (4 to 7 inliers: 16% of candidates correct; 15 or more: 90%). A search took about 0.5 s here, mostly matching (0.2 s when measured again in stage 5B). Most of the loss end to end comes from the automatic crop, so the manual crop matters.
 
+### Stage 6: ResNet
+- Final model: ResNet-18, run `small_rotation`, epoch 10, chosen on the tuning set (score 0.9061; `small_rotation_colour` 0.8970, `full_rotation_colour` 0.8107).
+- Validation, annotated box, standard Recall@1 / @10: pretrained 0.5388 / 0.7956, fine-tuned 0.9469 / 0.9976. Cross-variant: 0.4067 / 0.6853 and 0.5853 / 0.8493. Fine-tuned with the automatic crop: 0.8217 / 0.9358, cross-variant 0.4480 / 0.7360.
+- Rotation, 200 queries, standard Recall@1, fine-tuned: original 0.975, 15 deg 0.940, 45 deg 0.785, 90 deg 0.310, 180 deg 0.695. Do not claim that it handles 90 degrees.
+
 ### Stage 5B: query size, demo catalogue and API
 - Query size: a query crop longer than 256 px is resized to 175 px (median training crop); smaller crops stay unchanged. Chosen on 200 tuning queries; always resizing to 175 px hurt normal photos. Only `search()` does this; the stage 5 scripts use small photos and do not need it. For the region, photos above 800 px are shrunk first.
 - 200 validation queries, annotated box, standard Recall@1 / @10: normal 0.755 / 0.925 (identical to before), enlarged 4x 0.720 / 0.905, 10x 0.715 / 0.915. Automatic crop: 0.555 / 0.770, 0.510 / 0.790, 0.505 / 0.790. Enlarged small photos are blurred, so this does not prove how real phone photos behave.
@@ -189,7 +194,7 @@ User photo -> the user's box, or `find_region` (`stylematch/region.py`) and a ce
 | 6 | ResNet fine-tuning with 2D-transformation augmentation, and the three-way comparison | 6 | Stage 1 |
 | 7 | Web front end, integration, optional in-house end-to-end test | 7 | Stage 1 for a first version |
 
-- Stages 1 to 5 and 7 are finished; the API serves the front end at http://127.0.0.1:8000. Stage 6: README.md, section 15.
+- Stages 1 to 5 and 7 are finished, and so is stage 6; the API serves the front end at http://127.0.0.1:8000.
 - The final test (`scripts/stage8_final_test.py`, not run yet) runs once, after all decisions are fixed. Never start it with `--set official` without the user's explicit yes. An in-house test, if done, is a separate section of the report.
 
 ## Licensing

@@ -5,7 +5,7 @@ Upload a photo of a garment and get the most similar items from a catalogue of c
 StyleMatch is a university team project (7 members) for the course **Representation Learning in Computer Vision & Pattern Recognition**. It answers one question in two ways: *how should a clothing photo be turned into numbers, so that similar garments get similar numbers?*
 
 1. **Classical computer vision**: features designed by hand (colour histograms, HOG, edges, SIFT with a bag of visual words, RANSAC). **Finished, with a working API.**
-2. **A CNN**: a torchvision ResNet fine-tuned on our data. **Code finished; the training on the real photos still has to be run.**
+2. **A CNN**: a torchvision ResNet fine-tuned on our data. **Finished: it clearly beats the classical system on validation.**
 
 Both are compared on the same photos with Recall@K.
 
@@ -89,13 +89,13 @@ One stage at a time: a clear request, an actual run, a report with numbers *and 
 | 3 | *(name)* | Segmentation: Gaussian blur, Canny, morphology | Done |
 | 4 | *(name)* | SIFT, HOG, edges, colour, bag of visual words | Done |
 | 5 | *(name)* | Ratio test, RANSAC, ranking, backend API | Done |
-| 6 | *(name)* | Fine-tune a pretrained ResNet, compare | **Code done, training to run** (section 15) |
+| 6 | *(name)* | Fine-tune a pretrained ResNet, compare | Done (section 15) |
 | 7 | *(name)* | Web interface | Done |
 
 **Recommended order for the remaining work**
 
-1. **Train the ResNet (Member 6):** run [`notebooks/train_resnet_colab.ipynb`](notebooks/train_resnet_colab.ipynb) on Google Colab, then write the results into sections 13 and 15.
-2. **Try the web interface (Member 7)** with the real catalogue and a few real photos.
+1. **Try the web interface** with the real catalogue and a few real phone photos.
+2. **Agree as a team that nothing changes any more.**
 3. **Final test**, once, after every decision is fixed.
 4. **Report and discussion.** A large share of each student's mark is explaining their own part and answering questions.
 
@@ -701,7 +701,9 @@ Phone orientation (EXIF) is corrected. JPEG, PNG and WebP up to 10 MB are accept
 | Final classical system, automatic crop | In-shop validation | R@1 0.560, R@10 0.777; cross-variant R@10 0.441 |
 | Cross-variant R@10, other colour in the same view / not | In-shop validation | 0.708 / 0.453 |
 | Search time | 8,484 photos | about 0.2 s |
-| ResNet | In-shop validation | **not trained yet**, no numbers |
+| ResNet, pretrained, box | In-shop validation | R@1 0.539, R@10 0.796; cross-variant R@10 0.685 |
+| **ResNet, fine-tuned, box** | In-shop validation | **R@1 0.947, R@10 0.998; cross-variant R@10 0.849** |
+| ResNet, fine-tuned, automatic crop | In-shop validation | R@1 0.822, R@10 0.936; cross-variant R@10 0.736 |
 | Official test | | **not done** |
 
 Validation numbers are *development* numbers. The final numbers come from section 16.
@@ -736,7 +738,7 @@ Start the server (`.venv\Scripts\python -m api.main`) and open <http://127.0.0.1
 
 ## 15. Member 6: ResNet
 
-> **Status: the code is finished, the training is not.** Everything was run from start to end on made-up drawings of clothes, to check that it works. Those numbers mean nothing and are not in this repository. The real numbers appear after the notebook has been run.
+> **Status: finished.** Trained on Google Colab with a GPU on 2026-12-26 with the settings below. The tables and charts are in [`results/stage6/`](results/stage6/).
 
 ### The task
 
@@ -744,10 +746,7 @@ Fine-tune a **torchvision** ResNet with ImageNet weights and compare **three sys
 
 ### Run it
 
-Open [`notebooks/train_resnet_colab.ipynb`](notebooks/train_resnet_colab.ipynb) in Google Colab with a GPU and follow its first cell. It prepares the data, trains, compares, and packs `demo_data.zip` for the web app. Afterwards:
-
-1. Copy `results.csv`, `robustness.csv`, `tuning.csv` and the two charts from the Drive folder `stage6` to `results/stage6/`.
-2. Write the numbers into section 13 and explain them here, whatever they are.
+To repeat the training, open [`notebooks/train_resnet_colab.ipynb`](notebooks/train_resnet_colab.ipynb) in Google Colab with a GPU and follow its first cell. It prepares the data, trains, compares, and packs `demo_data.zip` for the web app. The three runs took 58 minutes together. The trained model is not on GitHub; it is inside `demo_data.zip`.
 
 On a computer with the dataset and an NVIDIA card the same scripts work without Colab: section 18.
 
@@ -768,15 +767,53 @@ On a computer with the dataset and an NVIDIA card the same scripts work without 
 6. **Report** (`stage6_evaluate.py`): both networks on validation, with annotated and automatic crops, next to the stored classical results, and the rotation test on the same 200 queries. If the data is not the real validation set, the script says so and leaves the classical numbers out.
 7. **Web app** (`stage6_catalogue.py`): the embeddings of the demo catalogue. The model and its catalogue carry the same identity number; a wrong pair is refused.
 
-### The numbers to compare with (validation, annotated boxes)
+### Results on validation
 
-| | Std R@1 | Std R@10 | Cross R@1 | Cross R@10 |
+Recall@K, with 1,262 standard and 750 cross-variant queries:
+
+| System | Crop | Std @1 | Std @5 | Std @10 | Std @20 | Cross @1 | Cross @5 | Cross @10 | Cross @20 |
+|---|---|---|---|---|---|---|---|---|---|
+| Colour histogram | annotated box | 0.767 | 0.875 | 0.903 | 0.933 | 0.071 | 0.173 | 0.252 | 0.367 |
+| Classical | annotated box | 0.751 | 0.877 | 0.916 | 0.942 | 0.383 | 0.561 | 0.636 | 0.700 |
+| ResNet, pretrained | annotated box | 0.539 | 0.735 | 0.796 | 0.866 | 0.407 | 0.616 | 0.685 | 0.764 |
+| **ResNet, fine-tuned** | annotated box | **0.947** | **0.989** | **0.998** | **0.998** | **0.585** | **0.777** | **0.849** | **0.909** |
+| Classical | automatic | 0.560 | 0.725 | 0.777 | 0.825 | 0.205 | 0.372 | 0.441 | 0.513 |
+| ResNet, pretrained | automatic | 0.343 | 0.538 | 0.624 | 0.703 | 0.249 | 0.429 | 0.495 | 0.581 |
+| **ResNet, fine-tuned** | automatic | **0.822** | **0.914** | **0.936** | **0.952** | **0.448** | **0.648** | **0.736** | **0.816** |
+
+![Results](results/stage6/results_chart.png)
+
+What this shows:
+
+- **Fine-tuning makes the difference, not the network alone.** Without it, ResNet finds the same item less often than the classical system (standard Recall@1 0.539 against 0.751), because it was trained to name objects, not to tell two shirts apart.
+- **On cross-variant search even the pretrained ResNet is slightly better than the classical system** (Recall@10 0.685 against 0.636): it looks less at colour.
+- **The fine-tuned ResNet with the automatic crop beats the classical system with a perfect box** (standard Recall@1 0.822 against 0.751). A good box still helps: 0.947.
+
+### Which augmentation won (tuning set)
+
+| Run | Best epoch | Std R@1 | Cross R@10 | Score |
 |---|---|---|---|---|
-| Colour baseline | 0.767 | 0.903 | 0.071 | 0.252 |
-| Classical, final | 0.751 | 0.916 | 0.383 | 0.636 |
+| **`small_rotation`** | 10 | 0.940 | 0.872 | **0.906** |
+| `small_rotation_colour` | 8 | 0.905 | 0.889 | 0.897 |
+| `full_rotation_colour` | 11 | 0.837 | 0.784 | 0.811 |
+| before training | | 0.536 | 0.716 | 0.626 |
+
+Colour changes helped with other colour variants, as hoped, but cost more on the same variant. The first two runs are close, so this could partly be chance. Training with every angle was clearly worse within 12 epochs. We did not test whether a longer training would change that.
+
+### Rotated and resized queries (200 validation photos, standard Recall@1)
+
+| System | original | 15° | 45° | 90° | 180° | 0.5x | 1.5x |
+|---|---|---|---|---|---|---|---|
+| Classical | 0.775 | 0.405 | 0.150 | 0.275 | 0.670 | 0.740 | 0.765 |
+| ResNet, pretrained | 0.560 | 0.385 | 0.120 | 0.110 | 0.210 | 0.460 | 0.565 |
+| **ResNet, fine-tuned** | **0.975** | **0.940** | **0.785** | **0.310** | **0.695** | **0.880** | **0.975** |
+
+The fine-tuned ResNet handles small rotations well, and even 45° much better than the classical system, although it was trained with at most 15°. **At 90° it fails too** (0.310), so the rotate button stays important.
 
 ### Say this openly
 
+- These are **validation** numbers with a gallery of 1,406 photos. The official gallery has 12,612, so the final numbers will be lower.
+- The best run was chosen on the tuning set and the numbers above come from other items.
 - The demo catalogue contains items the network was trained on. It is for the demonstration; the measured results come from validation, whose items it has never seen.
 - Classification accuracy on training items is *not* the result.
 
@@ -961,6 +998,7 @@ python scripts\stage7_bundle.py             :: optional: the package for a compu
 | Rotation | search several angles | a rotate button |
 | Large photos | always resize to 175 px | only crops longer than 256 px; always resizing hurt normal photos |
 | Garment type as a filter | | information only: a wrong guess would hide the right item |
+| ResNet augmentation | 15° rotation; plus colour changes; 180° plus colour changes | 15° without colour changes: best score on the tuning set |
 | Demo catalogue | 1,406 validation photos | 8,484 photos, without the query photos |
 
 ---
@@ -985,7 +1023,7 @@ These are useful in the discussion: they show how the results were checked.
 
 - **Street photos are hard.** Person detection and segmentation often fail with busy backgrounds. A box drawn by the user solves most of this.
 - **Photos in the same pose make the task easier** than real life: 0.708 against 0.453 (cross-variant Recall@10).
-- **Rotation** is only partly handled.
+- **Rotation** is only partly handled: at 90° both systems fail (Recall@1 0.275 classical, 0.310 ResNet).
 - **Real phone photos and real street photos have not been tested** with the complete system.
 - **Plain garments** give SIFT and RANSAC little to work with.
 - Penn-Fudan is very small, and its test shares scenes with the training photos.
@@ -1035,6 +1073,10 @@ These are useful in the discussion: they show how the results were checked.
 **What are hard negatives?** The detector's own mistakes on training photos, shown to it again as "not a person".
 
 **How do you know you did not overfit?** Settings were chosen on tuning items and reported on other items. For the combination the results stay close: cross-variant Recall@10 is 0.637 on tuning and 0.623 on validation, standard Recall@1 0.776 and 0.739. The official test has not been touched.
+
+**Which approach is better, and why?** The fine-tuned ResNet: Recall@1 0.947 against 0.751, and 0.849 against 0.636 for other colours (Recall@10). It learned from our garments what makes two photos the same item, while the classical features are fixed by hand. The pretrained ResNet without fine-tuning reaches only 0.539, so the training matters, not just the network.
+
+**Then why keep the classical system?** It needs no GPU, every step can be explained, and it shows how much the learning really adds.
 
 **How is the ResNet trained?** Every training item is a class, and the network learns to recognise the item. Then we remove the classifier and keep the 512 numbers before it. Photos of the same garment get similar numbers, also for garments the network has never seen.
 

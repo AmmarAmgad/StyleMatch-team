@@ -1,0 +1,22 @@
+query,system,recall_1,recall_10
+original,Classical,0.7750,0.9400
+15 deg,Classical,0.4050,0.6900
+45 deg,Classical,0.1500,0.3250
+90 deg,Classical,0.2750,0.5350
+180 deg,Classical,0.6700,0.9100
+0.5x,Classical,0.7400,0.9400
+1.5x,Classical,0.7650,0.9450
+original,"ResNet, pretrained",0.5600,0.7950
+15 deg,"ResNet, pretrained",0.3850,0.6900
+45 deg,"ResNet, pretrained",0.1200,0.3700
+90 deg,"ResNet, pretrained",0.1100,0.4100
+180 deg,"ResNet, pretrained",0.2100,0.4950
+0.5x,"ResNet, pretrained",0.4600,0.7100
+1.5x,"ResNet, pretrained",0.5650,0.8200
+original,"ResNet, fine-tuned",0.9750,0.9950
+15 deg,"ResNet, fine-tuned",0.9400,0.9950
+45 deg,"ResNet, fine-tuned",0.7850,0.9700
+90 deg,"ResNet, fine-tuned",0.3100,0.6100
+180 deg,"ResNet, fine-tuned",0.6950,0.9250
+0.5x,"ResNet, fine-tuned",0.8800,0.9750
+1.5x,"ResNet, fine-tuned",0.9750,0.9950

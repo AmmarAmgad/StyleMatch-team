@@ -70,3 +70,11 @@ The rows with `find_region` in `results.csv` were measured with the first versio
 | `query_size.csv` | normal and enlarged photos, 200 validation queries |
 | `demo_catalogue.csv` | size, memory, time and Recall@K of the demo catalogue |
 | `match_strength.csv` | how often each match-strength label is right |
+
+## stage6: ResNet (section 15)
+
+| File | Shows |
+|---|---|
+| `results.csv`, `results_chart.png` | colour histogram, classical, pretrained and fine-tuned ResNet, validation |
+| `robustness.csv`, `robustness.png` | rotated and resized queries, classical and both networks |
+| `tuning.csv` | every epoch of the three training runs, tuning set |
