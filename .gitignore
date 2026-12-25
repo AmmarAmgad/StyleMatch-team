@@ -1,0 +1,37 @@
+# Datasets and everything built from them: never on GitHub (size and image rights)
+/data/
+/img/
+/list_*.txt
+/clothing-co-parsing-master/
+/PennFudanPed/
+/in_house/
+*.zip
+
+# Photos in any folder. Only charts without photos in results/ are allowed.
+*.jpg
+*.jpeg
+*.webp
+*.png
+!/results/**/*.png
+
+# Generated files
+/outputs/
+
+# Models: only the small final ones that the system needs
+/models/*
+!/models/garment_type_hog_svm.joblib
+!/models/person_hog_svm.joblib
+!/models/stage4_search.joblib
+!/models/stage5_settings.json
+*.pth
+*.pkl
+
+# Environments, caches and private settings
+.venv/
+venv/
+env/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.env
+.claude/

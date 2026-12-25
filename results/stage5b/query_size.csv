@@ -1,0 +1,9 @@
+crop,query,standard_1,standard_10,cross_1,cross_10
+annotated box,before: no resizing,0.7550,0.9250,0.4219,0.6719
+annotated box,normal photo,0.7550,0.9250,0.4219,0.6719
+annotated box,enlarged 4x,0.7200,0.9050,0.3828,0.6641
+annotated box,enlarged 10x,0.7150,0.9150,0.3672,0.6562
+automatic crop,before: no resizing,0.5550,0.7700,0.2422,0.4922
+automatic crop,normal photo,0.5550,0.7700,0.2422,0.4922
+automatic crop,enlarged 4x,0.5100,0.7900,0.2500,0.4922
+automatic crop,enlarged 10x,0.5050,0.7900,0.2188,0.4922

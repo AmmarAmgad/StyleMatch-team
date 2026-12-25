@@ -1,0 +1,36 @@
+query,system,recall_1,recall_10
+original,Colour,0.7500,0.9150
+original,HOG,0.3000,0.5500
+original,SIFT words,0.2250,0.4800
+original,Combination,0.7500,0.9450
+original,Combination + RANSAC,0.7750,0.9400
+15 deg,Colour,0.1800,0.4600
+15 deg,HOG,0.0400,0.1300
+15 deg,SIFT words,0.1600,0.3650
+15 deg,Combination,0.3600,0.6650
+15 deg,Combination + RANSAC,0.4050,0.6900
+45 deg,Colour,0.0550,0.1350
+45 deg,HOG,0.0050,0.0100
+45 deg,SIFT words,0.1650,0.4200
+45 deg,Combination,0.1450,0.2850
+45 deg,Combination + RANSAC,0.1500,0.3250
+90 deg,Colour,0.7400,0.9150
+90 deg,HOG,0.0050,0.0150
+90 deg,SIFT words,0.2600,0.4850
+90 deg,Combination,0.2400,0.5100
+90 deg,Combination + RANSAC,0.2750,0.5350
+180 deg,Colour,0.7400,0.9150
+180 deg,HOG,0.0300,0.1300
+180 deg,SIFT words,0.2300,0.4750
+180 deg,Combination,0.6700,0.8850
+180 deg,Combination + RANSAC,0.6700,0.9100
+0.5x,Colour,0.7200,0.9200
+0.5x,HOG,0.2950,0.5050
+0.5x,SIFT words,0.0800,0.2950
+0.5x,Combination,0.7200,0.9400
+0.5x,Combination + RANSAC,0.7400,0.9400
+1.5x,Colour,0.7550,0.9150
+1.5x,HOG,0.3050,0.5600
+1.5x,SIFT words,0.1700,0.3900
+1.5x,Combination,0.7200,0.9400
+1.5x,Combination + RANSAC,0.7650,0.9450

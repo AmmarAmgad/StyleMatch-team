@@ -1,0 +1,7 @@
+train_set,crop,C,macro_f1_mean,macro_f1_std
+600 items,stretch,0.0003,0.3684,0.0273
+600 items,pad,0.0003,0.3704,0.0192
+full,pad,3e-05,0.4243,0.0088
+full,pad,0.0001,0.4421,0.0060
+full,pad,0.0003,0.4492,0.0107
+full,pad,0.001,0.4520,0.0066

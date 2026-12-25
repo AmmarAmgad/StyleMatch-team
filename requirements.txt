@@ -1,0 +1,23 @@
+# Versions used for the results in README.md (Python 3.13).
+# Exception: psutil was 5.9.0, which has no ready package for Python 3.13 on Windows.
+
+# Library and scripts
+numpy==2.1.3
+opencv-python==4.13.0.92
+scipy==1.15.3
+scikit-image==0.25.0
+scikit-learn==1.6.1
+joblib==1.4.2
+matplotlib==3.10.0
+Pillow==11.1.0
+psutil==5.9.8
+
+# API
+fastapi==0.168.5
+starlette==1.11.2
+uvicorn==0.58.0
+python-multipart==0.0.37
+
+# Tests (httpx is also used by scripts/stage5b_live_test.py)
+pytest==8.3.4
+httpx==0.28.1

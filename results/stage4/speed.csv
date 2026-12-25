@@ -1,0 +1,8 @@
+measure,value
+features of the query photo (ms),38.4
+descriptors to visual words (ms),4.8
+"visual-word index, 12612 photos (ms)",3.12
+"other similarities, sum and sorting (ms)",9.3
+whole search (ms),57.4
+"plain SIFT matching, per catalogue photo, measured on 5 x 100 pairs (ms)",2.17
+"plain SIFT matching, 12612 photos, estimated (s)",27

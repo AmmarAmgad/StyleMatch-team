@@ -1,0 +1,18 @@
+use,group,images,count,share
+choosing,"In-shop train, flat-lay",57,55,0.9649
+choosing,"In-shop train, worn",400,385,0.9625
+choosing,Penn-Fudan train,90,0,0.0000
+check,"In-shop validation, flat-lay",39,38,0.9744
+check,"In-shop validation, worn",2629,2540,0.9661
+check,Penn-Fudan validation,30,0,0.0000
+check,"CCP, 100 photos",100,4,0.0400
+route,"In-shop validation, flat-lay: no person",39,1,0.0256
+route,"In-shop validation, flat-lay: plain background",39,38,0.9744
+route,"In-shop validation, worn: plain background",2629,2540,0.9661
+route,"In-shop validation, worn: no person",2629,81,0.0308
+route,"In-shop validation, worn: person",2629,8,0.0030
+route,Penn-Fudan validation: person,30,26,0.8667
+route,Penn-Fudan validation: no person,30,4,0.1333
+route,"CCP, 100 photos: person",100,91,0.9100
+route,"CCP, 100 photos: no person",100,5,0.0500
+route,"CCP, 100 photos: plain background",100,4,0.0400

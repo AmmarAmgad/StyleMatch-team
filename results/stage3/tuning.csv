@@ -1,0 +1,117 @@
+option,clothing_iou,foreground_iou
+"{'blur': 5, 'canny': (30, 90), 'closing': 3, 'opening': 13}",0.3205,0.3950
+"{'blur': 5, 'canny': (30, 90), 'closing': 3, 'opening': 17}",0.3188,0.3874
+"{'blur': 5, 'canny': (30, 90), 'closing': 3, 'opening': 25}",0.3202,0.3737
+"{'blur': 5, 'canny': (30, 90), 'closing': 3, 'opening': 33}",0.3132,0.3635
+"{'blur': 5, 'canny': (30, 90), 'closing': 5, 'opening': 13}",0.3711,0.5252
+"{'blur': 5, 'canny': (30, 90), 'closing': 5, 'opening': 17}",0.3776,0.5291
+"{'blur': 5, 'canny': (30, 90), 'closing': 5, 'opening': 25}",0.3877,0.5317
+"{'blur': 5, 'canny': (30, 90), 'closing': 5, 'opening': 33}",0.3961,0.5314
+"{'blur': 5, 'canny': (30, 90), 'closing': 7, 'opening': 13}",0.3453,0.4978
+"{'blur': 5, 'canny': (30, 90), 'closing': 7, 'opening': 17}",0.3525,0.5040
+"{'blur': 5, 'canny': (30, 90), 'closing': 7, 'opening': 25}",0.3637,0.5096
+"{'blur': 5, 'canny': (30, 90), 'closing': 7, 'opening': 33}",0.3727,0.5105
+"{'blur': 5, 'canny': (30, 90), 'closing': 9, 'opening': 13}",0.3245,0.4700
+"{'blur': 5, 'canny': (30, 90), 'closing': 9, 'opening': 17}",0.3306,0.4749
+"{'blur': 5, 'canny': (30, 90), 'closing': 9, 'opening': 25}",0.3406,0.4804
+"{'blur': 5, 'canny': (30, 90), 'closing': 9, 'opening': 33}",0.3495,0.4826
+"{'blur': 5, 'canny': (50, 150), 'closing': 3, 'opening': 13}",0.2690,0.3315
+"{'blur': 5, 'canny': (50, 150), 'closing': 3, 'opening': 17}",0.2685,0.3277
+"{'blur': 5, 'canny': (50, 150), 'closing': 3, 'opening': 25}",0.2631,0.3157
+"{'blur': 5, 'canny': (50, 150), 'closing': 3, 'opening': 33}",0.2565,0.3089
+"{'blur': 5, 'canny': (50, 150), 'closing': 5, 'opening': 13}",0.3749,0.5053
+"{'blur': 5, 'canny': (50, 150), 'closing': 5, 'opening': 17}",0.3806,0.5056
+"{'blur': 5, 'canny': (50, 150), 'closing': 5, 'opening': 25}",0.3886,0.4978
+"{'blur': 5, 'canny': (50, 150), 'closing': 5, 'opening': 33}",0.3893,0.4884
+"{'blur': 5, 'canny': (50, 150), 'closing': 7, 'opening': 13}",0.3815,0.5284
+"{'blur': 5, 'canny': (50, 150), 'closing': 7, 'opening': 17}",0.3883,0.5319
+"{'blur': 5, 'canny': (50, 150), 'closing': 7, 'opening': 25}",0.3983,0.5293
+"{'blur': 5, 'canny': (50, 150), 'closing': 7, 'opening': 33}",0.4052,0.5230
+"{'blur': 5, 'canny': (50, 150), 'closing': 9, 'opening': 13}",0.3720,0.5206
+"{'blur': 5, 'canny': (50, 150), 'closing': 9, 'opening': 17}",0.3799,0.5257
+"{'blur': 5, 'canny': (50, 150), 'closing': 9, 'opening': 25}",0.3900,0.5245
+"{'blur': 5, 'canny': (50, 150), 'closing': 9, 'opening': 33}",0.3983,0.5199
+"{'blur': 5, 'canny': (80, 200), 'closing': 3, 'opening': 13}",0.2246,0.2861
+"{'blur': 5, 'canny': (80, 200), 'closing': 3, 'opening': 17}",0.2257,0.2847
+"{'blur': 5, 'canny': (80, 200), 'closing': 3, 'opening': 25}",0.2217,0.2768
+"{'blur': 5, 'canny': (80, 200), 'closing': 3, 'opening': 33}",0.2172,0.2744
+"{'blur': 5, 'canny': (80, 200), 'closing': 5, 'opening': 13}",0.3286,0.4194
+"{'blur': 5, 'canny': (80, 200), 'closing': 5, 'opening': 17}",0.3322,0.4172
+"{'blur': 5, 'canny': (80, 200), 'closing': 5, 'opening': 25}",0.3310,0.4068
+"{'blur': 5, 'canny': (80, 200), 'closing': 5, 'opening': 33}",0.3251,0.3957
+"{'blur': 5, 'canny': (80, 200), 'closing': 7, 'opening': 13}",0.3536,0.4676
+"{'blur': 5, 'canny': (80, 200), 'closing': 7, 'opening': 17}",0.3578,0.4649
+"{'blur': 5, 'canny': (80, 200), 'closing': 7, 'opening': 25}",0.3598,0.4558
+"{'blur': 5, 'canny': (80, 200), 'closing': 7, 'opening': 33}",0.3598,0.4457
+"{'blur': 5, 'canny': (80, 200), 'closing': 9, 'opening': 13}",0.3597,0.4841
+"{'blur': 5, 'canny': (80, 200), 'closing': 9, 'opening': 17}",0.3665,0.4862
+"{'blur': 5, 'canny': (80, 200), 'closing': 9, 'opening': 25}",0.3722,0.4798
+"{'blur': 5, 'canny': (80, 200), 'closing': 9, 'opening': 33}",0.3717,0.4694
+"{'blur': 9, 'canny': (30, 90), 'closing': 3, 'opening': 13}",0.1608,0.2312
+"{'blur': 9, 'canny': (30, 90), 'closing': 3, 'opening': 17}",0.1607,0.2308
+"{'blur': 9, 'canny': (30, 90), 'closing': 3, 'opening': 25}",0.1597,0.2297
+"{'blur': 9, 'canny': (30, 90), 'closing': 3, 'opening': 33}",0.1586,0.2291
+"{'blur': 9, 'canny': (30, 90), 'closing': 5, 'opening': 13}",0.3545,0.4644
+"{'blur': 9, 'canny': (30, 90), 'closing': 5, 'opening': 17}",0.3570,0.4605
+"{'blur': 9, 'canny': (30, 90), 'closing': 5, 'opening': 25}",0.3583,0.4511
+"{'blur': 9, 'canny': (30, 90), 'closing': 5, 'opening': 33}",0.3574,0.4424
+"{'blur': 9, 'canny': (30, 90), 'closing': 7, 'opening': 13}",0.3753,0.5185
+"{'blur': 9, 'canny': (30, 90), 'closing': 7, 'opening': 17}",0.3829,0.5224
+"{'blur': 9, 'canny': (30, 90), 'closing': 7, 'opening': 25}",0.3926,0.5176
+"{'blur': 9, 'canny': (30, 90), 'closing': 7, 'opening': 33}",0.3959,0.5099
+"{'blur': 9, 'canny': (30, 90), 'closing': 9, 'opening': 13}",0.3690,0.5133
+"{'blur': 9, 'canny': (30, 90), 'closing': 9, 'opening': 17}",0.3773,0.5189
+"{'blur': 9, 'canny': (30, 90), 'closing': 9, 'opening': 25}",0.3862,0.5177
+"{'blur': 9, 'canny': (30, 90), 'closing': 9, 'opening': 33}",0.3926,0.5149
+"{'blur': 9, 'canny': (50, 150), 'closing': 3, 'opening': 13}",0.1564,0.2290
+"{'blur': 9, 'canny': (50, 150), 'closing': 3, 'opening': 17}",0.1564,0.2289
+"{'blur': 9, 'canny': (50, 150), 'closing': 3, 'opening': 25}",0.1566,0.2291
+"{'blur': 9, 'canny': (50, 150), 'closing': 3, 'opening': 33}",0.1558,0.2284
+"{'blur': 9, 'canny': (50, 150), 'closing': 5, 'opening': 13}",0.2817,0.3529
+"{'blur': 9, 'canny': (50, 150), 'closing': 5, 'opening': 17}",0.2847,0.3507
+"{'blur': 9, 'canny': (50, 150), 'closing': 5, 'opening': 25}",0.2828,0.3421
+"{'blur': 9, 'canny': (50, 150), 'closing': 5, 'opening': 33}",0.2764,0.3341
+"{'blur': 9, 'canny': (50, 150), 'closing': 7, 'opening': 13}",0.3200,0.4028
+"{'blur': 9, 'canny': (50, 150), 'closing': 7, 'opening': 17}",0.3254,0.4029
+"{'blur': 9, 'canny': (50, 150), 'closing': 7, 'opening': 25}",0.3280,0.3954
+"{'blur': 9, 'canny': (50, 150), 'closing': 7, 'opening': 33}",0.3290,0.3892
+"{'blur': 9, 'canny': (50, 150), 'closing': 9, 'opening': 13}",0.3286,0.4286
+"{'blur': 9, 'canny': (50, 150), 'closing': 9, 'opening': 17}",0.3360,0.4298
+"{'blur': 9, 'canny': (50, 150), 'closing': 9, 'opening': 25}",0.3367,0.4201
+"{'blur': 9, 'canny': (50, 150), 'closing': 9, 'opening': 33}",0.3400,0.4143
+"{'blur': 9, 'canny': (80, 200), 'closing': 3, 'opening': 13}",0.1547,0.2277
+"{'blur': 9, 'canny': (80, 200), 'closing': 3, 'opening': 17}",0.1547,0.2277
+"{'blur': 9, 'canny': (80, 200), 'closing': 3, 'opening': 25}",0.1547,0.2277
+"{'blur': 9, 'canny': (80, 200), 'closing': 3, 'opening': 33}",0.1547,0.2276
+"{'blur': 9, 'canny': (80, 200), 'closing': 5, 'opening': 13}",0.2084,0.2740
+"{'blur': 9, 'canny': (80, 200), 'closing': 5, 'opening': 17}",0.2088,0.2723
+"{'blur': 9, 'canny': (80, 200), 'closing': 5, 'opening': 25}",0.2062,0.2684
+"{'blur': 9, 'canny': (80, 200), 'closing': 5, 'opening': 33}",0.2016,0.2652
+"{'blur': 9, 'canny': (80, 200), 'closing': 7, 'opening': 13}",0.2353,0.3013
+"{'blur': 9, 'canny': (80, 200), 'closing': 7, 'opening': 17}",0.2367,0.2995
+"{'blur': 9, 'canny': (80, 200), 'closing': 7, 'opening': 25}",0.2342,0.2940
+"{'blur': 9, 'canny': (80, 200), 'closing': 7, 'opening': 33}",0.2295,0.2886
+"{'blur': 9, 'canny': (80, 200), 'closing': 9, 'opening': 13}",0.2476,0.3190
+"{'blur': 9, 'canny': (80, 200), 'closing': 9, 'opening': 17}",0.2488,0.3173
+"{'blur': 9, 'canny': (80, 200), 'closing': 9, 'opening': 25}",0.2452,0.3116
+"{'blur': 9, 'canny': (80, 200), 'closing': 9, 'opening': 33}",0.2443,0.3078
+"rectangle (0.2, 0.5)",0.4520,0.3851
+"rectangle (0.2, 0.6)",0.4798,0.4405
+"rectangle (0.2, 0.7)",0.4618,0.4752
+"rectangle (0.2, 0.8)",0.4293,0.5063
+"rectangle (0.2, 0.9)",0.3955,0.5241
+"rectangle (0.3, 0.5)",0.5470,0.5093
+"rectangle (0.3, 0.6)",0.5690,0.5690
+"rectangle (0.3, 0.7)",0.5331,0.5915
+"rectangle (0.3, 0.8)",0.4842,0.6071
+"rectangle (0.3, 0.9)",0.4375,0.6084
+"rectangle (0.4, 0.5)",0.5310,0.5317
+"rectangle (0.4, 0.6)",0.5399,0.5767
+"rectangle (0.4, 0.7)",0.4972,0.5818
+"rectangle (0.4, 0.8)",0.4464,0.5812
+"rectangle (0.4, 0.9)",0.4000,0.5706
+"rectangle (0.5, 0.5)",0.4628,0.4886
+"rectangle (0.5, 0.6)",0.4626,0.5178
+"rectangle (0.5, 0.7)",0.4227,0.5134
+"rectangle (0.5, 0.8)",0.3781,0.5054
+"rectangle (0.5, 0.9)",0.3381,0.4908

@@ -1,0 +1,10 @@
+{
+  "shortlist": 50,
+  "ratio": 0.7,
+  "threshold": 8,
+  "weight": 0.1,
+  "join": false,
+  "automatic_crop": "rectangle 0.5x0.7",
+  "query_limit": 256,
+  "query_side": 175
+}

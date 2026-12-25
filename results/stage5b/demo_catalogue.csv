@@ -1,0 +1,16 @@
+measure,value
+load time (s),1.9
+memory of the catalogue (MB),989
+file size (MB),932
+photos,8484
+items,3945
+"search time, box given, median of 30 (s)",0.23
+"search time, full photo, median of 30 (s)",0.20
+"annotated box, standard Recall@1",0.6100
+"annotated box, standard Recall@10",0.8450
+"annotated box, cross-variant Recall@1",0.2891
+"annotated box, cross-variant Recall@10",0.5078
+"automatic crop, standard Recall@1",0.4050
+"automatic crop, standard Recall@10",0.6250
+"automatic crop, cross-variant Recall@1",0.1641
+"automatic crop, cross-variant Recall@10",0.2656

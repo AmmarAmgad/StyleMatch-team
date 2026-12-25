@@ -1,0 +1,4 @@
+system,accuracy,macro_f1
+"round 1, Denim = Pants",0.5039,0.4158
+round 2,0.5464,0.4923
+always Tees,0.2723,0.0357

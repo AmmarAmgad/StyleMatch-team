@@ -1,0 +1,13 @@
+system,group,queries,recall_1,recall_10
+Colour,another colour from the same view,538,0.0911,0.2881
+Colour,no other colour from the same view,212,0.0189,0.1604
+HOG,another colour from the same view,538,0.4275,0.6561
+HOG,no other colour from the same view,212,0.1887,0.3962
+Edges,another colour from the same view,538,0.2342,0.5335
+Edges,no other colour from the same view,212,0.0991,0.2877
+SIFT words,another colour from the same view,538,0.1747,0.3736
+SIFT words,no other colour from the same view,212,0.0566,0.1887
+Combination,another colour from the same view,538,0.4238,0.6952
+Combination,no other colour from the same view,212,0.2028,0.4387
+Combination + RANSAC,another colour from the same view,538,0.4498,0.7082
+Combination + RANSAC,no other colour from the same view,212,0.2123,0.4528

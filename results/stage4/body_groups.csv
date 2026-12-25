@@ -1,0 +1,4 @@
+body_group,queries,cross_variant_recall_10
+upper,528,0.6004
+lower,126,0.7381
+full,96,0.5938

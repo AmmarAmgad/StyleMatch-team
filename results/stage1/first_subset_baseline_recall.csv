@@ -1,0 +1,5 @@
+system,k,recall,random_ranking
+preliminary colour-histogram baseline (validation),1,0.8881,0.0257
+preliminary colour-histogram baseline (validation),5,0.9627,0.1220
+preliminary colour-histogram baseline (validation),10,0.9701,0.2289
+preliminary colour-histogram baseline (validation),20,0.9925,0.4051
