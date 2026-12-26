@@ -3,7 +3,9 @@
     .venv\\Scripts\\python -m api.main
 
 Then open http://127.0.0.1:8000 for the web interface, or http://127.0.0.1:8000/docs to try the API.
+If another program already uses port 8000, add for example: --port 8001
 """
+import argparse
 import logging
 import time
 from contextlib import asynccontextmanager
@@ -133,4 +135,6 @@ app.mount("/", StaticFiles(directory=pipeline.ROOT / "web", html=True), name="we
 
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="127.0.0.1", port=8000)
+    parser = argparse.ArgumentParser(description="Start the StyleMatch API and web interface.")
+    parser.add_argument("--port", type=int, default=8000, help="default: 8000")
+    uvicorn.run(app, host="127.0.0.1", port=parser.parse_args().port)

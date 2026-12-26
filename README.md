@@ -222,7 +222,7 @@ Tested on Windows with Anaconda (Python 3.13). The demo catalogue needs about 1 
 **1. Get the code**
 
 ```bat
-git clone https://github.com/muhammeedd1/StyleMatch.git
+git clone https://github.com/asseeltarek123/StyleMatch.git
 cd StyleMatch
 ```
 
@@ -288,6 +288,8 @@ Wait for `Uvicorn running on http://127.0.0.1:8000`, then open <http://127.0.0.1
 
 The first result should be `id_00001435`. To see its photo, put `http://127.0.0.1:8000` before the returned `photo_url`. Stop the server with Ctrl+C.
 
+If another program already uses port 8000, choose another one, for example `.venv\Scripts\python -m api.main --port 8001`, and open <http://127.0.0.1:8001>.
+
 **7. Without the dataset: use the demo package**
 
 The Colab notebook (section 15) also makes `demo_data.zip`: both catalogues, the trained ResNet and the photos the app shows. Extract it in the project folder after step 2 and continue with step 6. Steps 3 to 5 are then not needed. For the ResNet search, also install PyTorch:
@@ -302,7 +304,7 @@ The Colab notebook (section 15) also makes `demo_data.zip`: both catalogues, the
 .venv\Scripts\python -m pytest tests -q
 ```
 
-At handover of stage 5B all 92 tests passed. Tests that need the datasets are skipped without them.
+All 116 tests pass with the datasets and the trained ResNet. Tests that need the datasets are skipped without them.
 
 ---
 
@@ -916,7 +918,7 @@ Use a separate environment. Without a suitable card, use Google Colab: the prepa
 
 **Before you start**
 
-- The script is `scripts/stage8_final_test.py`. **It has not been run on the official photos.** First run it with `--set validation`: it must repeat the numbers in sections 12 and 15. The ResNet may differ in the third decimal, because section 15 reads the crops from JPEG copies.
+- The script is `scripts/stage8_final_test.py`. **It has not been run on the official photos.** First run it with `--set validation`: it must repeat the numbers in sections 12 and 15. The classical numbers repeat exactly. The ResNet numbers differ a little, because section 15 reads the crops from JPEG copies: in a practice run with a retrained model, by up to 0.008 for the fine-tuned ResNet and up to 0.023 for the pretrained one.
 - Then run `--set official --everything-is-fixed`. The script writes the settings down first, saves every finished part, and refuses to run a finished test again.
 - **Memory:** the features of 8,484 photos take about 1 GB, so all 26,830 photos would need roughly 3 GB. Work in parts.
 - **Time:** checking 50 candidates for each of the 14,218 queries with RANSAC may take an hour or more. Time 100 queries first. Do not quietly reduce the number of queries.
@@ -1113,6 +1115,7 @@ These are useful in the discussion: they show how the results were checked.
 | Subset numbers differ | use `--items 1000 --val-items 400`; rename an old `data/subset` first |
 | API does not start, catalogue missing | build it: section 5, step 5 |
 | `/docs` page is empty | it loads its design from the internet; the API works without it |
+| Port 8000 is already in use | start the server with `--port 8001` and open <http://127.0.0.1:8001> |
 | Page cannot reach the API | start the server and open <http://127.0.0.1:8000>; do not open `index.html` as a file |
 | "ResNet" is grey in the page | the model, its catalogue or PyTorch is missing: the server window says which |
 | Upload refused (415) | iPhone HEIC photos are not supported: use JPEG, PNG or WebP |

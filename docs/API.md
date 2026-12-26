@@ -13,6 +13,7 @@ Every time:
 ```
 
 Wait for `Uvicorn running on http://127.0.0.1:8000`. Stop it with Ctrl+C.
+If port 8000 is already in use, add `--port 8001` and use that number in every address below.
 If the catalogue file is missing: `python -u scripts/stage5b_catalogue.py build` (about 6 minutes, 932 MB; it needs the stage 4 and 5 files in `models/`).
 
 **Try it without a front end:** open http://127.0.0.1:8000/docs, open `POST /search`, click "Try it out", choose a file, click "Execute". That page loads its design from the internet, so it needs a connection; the API itself does not.

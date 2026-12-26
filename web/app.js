@@ -7,8 +7,8 @@
    PHOTO AFTER ROTATION, because the API expects that. Only drawBox() and photoPoint() convert
    between photo pixels and the smaller picture on the screen. */
 
-// The API serves this page itself. If the page comes from another local server, use the default address.
-const API = location.port === "8000" ? "" : "http://127.0.0.1:8000";
+// Empty: the API serves this page itself, on any port. checkServer() changes it if another local server does.
+let API = "";
 const MAX_BYTES = 10 * 1024 * 1024;
 const TYPES = ["image/jpeg", "image/png", "image/webp"];
 const MIN_BOX = 8;          // the API refuses smaller boxes (pixels of the photo)
@@ -314,7 +314,12 @@ addEventListener("drop", event => {
 
 (async function checkServer() {
   try {
-    const { catalogue, methods } = await (await fetch(API + "/health")).json();
+    let answer = await fetch("/health");
+    if (!answer.ok) {  // this page comes from another local server: use the default address of the API
+      API = "http://127.0.0.1:8000";
+      answer = await fetch(API + "/health");
+    }
+    const { catalogue, methods } = await answer.json();
     $("server").textContent = `Searching ${catalogue.photos.toLocaleString("en")} photos of ${catalogue.items.toLocaleString("en")} items`;
     const ready = methods.includes("resnet");
     document.querySelector("[value=resnet]").disabled = !ready;
