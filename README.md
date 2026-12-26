@@ -304,7 +304,7 @@ The Colab notebook (section 15) also makes `demo_data.zip`: both catalogues, the
 .venv\Scripts\python -m pytest tests -q
 ```
 
-All 116 tests pass with the datasets and the trained ResNet. Tests that need the datasets are skipped without them.
+All 120 tests pass with the datasets and the trained ResNet. Tests that need the datasets are skipped without them.
 
 ---
 
@@ -720,7 +720,7 @@ Validation numbers are *development* numbers. The final numbers come from sectio
 
 SURF (Speeded-Up Robust Features) does the same job as SIFT: it finds distinctive points and describes them, so the same point can be found again in another photo. The standard OpenCV package does not contain it, so [`stylematch/surf.py`](stylematch/surf.py) builds it from scratch with NumPy.
 
-**It is a separate comparison.** The search of the app still uses SIFT, and no result of another section changes.
+**It does not change the search.** The app still ranks with SIFT, and no result of another section changes. SURF is a separate comparison, and the app can draw its matching points: click a result, then *Show matching points*.
 
 | Step | What happens | Why |
 |---|---|---|
@@ -778,6 +778,8 @@ python scripts\surf_figures.py                :: pictures with matching lines, i
 
 `validate` needs the files of `stage4_evaluate.py`. Tables: [`results/surf/`](results/surf/). Reference: Bay, Ess, Tuytelaars, Van Gool. *Speeded-Up Robust Features (SURF).* Computer Vision and Image Understanding, 2008.
 
+**In the app.** *Show matching points* sends the photo, the box and the clicked result to `POST /matches`. [`stylematch/surf_lines.py`](stylematch/surf_lines.py) runs SURF, the ratio test and RANSAC on this one pair, which takes about two seconds. Green lines agree on one rotation, size and position; grey ones do not. At most 80 lines are drawn, chosen at random. Another garment can also have green lines, so the page says so and never calls them a proof.
+
 ### 14.2 Web interface (shared by the team)
 
 Start the server (`.venv\Scripts\python -m api.main`) and open <http://127.0.0.1:8000>. The API serves the page itself, so no second server is needed. The interface is plain HTML, CSS and JavaScript in [`web/`](web/), without libraries.
@@ -787,7 +789,7 @@ Start the server (`.venv\Scripts\python -m api.main`) and open <http://127.0.0.1
 1. Choose a photo or drop one on the page.
 2. Drag a box around the garment. The box can be moved, resized at its corners, and also controlled with the keyboard (arrow keys, Shift and arrow keys, Delete). This step matters most: Recall@1 rises from 0.560 to 0.751 on validation.
 3. *Rotate 90°* turns the photo and removes the box, because it belonged to the old orientation.
-4. *Search* shows 12 items in ranked order. A click on a card shows it next to the searched garment.
+4. *Search* shows 12 items in ranked order. A click on a card shows it next to the searched garment, and *Show matching points* draws the SURF matches between both (section 14.1).
 5. Without a box the system chooses one, draws it and asks whether it is the right garment.
 6. *Classical* / *ResNet* switches between the two approaches for the same photo and the same box. ResNet is grey until its model exists.
 
@@ -949,6 +951,7 @@ StyleMatch/
 │   ├── search.py           combining, shortlist, re-ranking
 │   ├── matching.py         ratio test and RANSAC
 │   ├── surf.py             SURF from scratch (comparison with SIFT)
+│   ├── surf_lines.py       SURF matches of one pair, for "Show matching points"
 │   ├── cnn.py              ResNet: embeddings and search
 │   ├── crops.py            one zip file with all garment crops for the training
 │   └── pipeline.py         search(): the complete classical system

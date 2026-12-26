@@ -144,6 +144,7 @@ The tables and charts are in `results/`; new runs write to `outputs/` (git-ignor
 ### SURF against SIFT (Member 7, comparison only)
 - `stylematch/surf.py` from scratch; `scripts/surf_compare.py`; tables in `results/surf/`; README.md section 14.1. Settings chosen on 300 tuning queries by keypoints alone: SURF threshold 0.00003, ratio 0.9; SIFT ratio 0.9.
 - Validation, keypoints alone (right item has the most inliers): SIFT 0.454, SURF 0.530. SURF uses about twice as many points. Complete system, standard Recall@1: SIFT 0.751, SURF 0.758: too close to claim an improvement.
+- In the app: "Show matching points" (`POST /matches`, `stylematch/surf_lines.py`) draws SURF matches for one clicked result. It must not change the ranking, and green lines are never called a proof.
 - Our SURF is slower (658 ms against 50 ms per photo), because it is Python. Do not claim that it is fast.
 
 ### Stage 5B: query size, demo catalogue and API

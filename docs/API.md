@@ -89,6 +89,27 @@ Answer (real example, `outputs/stage5b/manual_box.json`, shortened to one item):
 - `match_strength`: `strong` (15 or more inliers), `medium` (8 to 14), `weak` (4 to 7), `none`. **`none` does not mean wrong**: most correct photos have no inliers, above all plain clothes. **`strong` is not a proof either**: among the results of 200 validation queries, 12 of 19 `strong` and 25 of 50 `medium` ones were the correct item. The matched points can lie on the same person's tattoos. So write "strong visual match", never "same item", and show nothing for `weak` and `none`.
 - Each item appears once, with its best photo.
 
+## POST /matches
+
+The points that SURF matches between the user's garment and one result (README.md, section 14.1). Only for drawing: the ranking does not use them. It takes about two seconds.
+
+Send `file`, `rotate`, the four box values (here required: use `box` of the `/search` answer) and `photo`, the `photo_url` of the result. Answer, with shortened lines:
+
+```json
+{
+  "query_crop": {"x1": 64, "y1": 38, "x2": 192, "y2": 218},
+  "photo_crop": {"x1": 58, "y1": 55, "x2": 197, "y2": 253},
+  "matches": 328,
+  "inliers": 49,
+  "lines": [[108.5, 97.5, 87.0, 226.5, false], [104.0, 150.0, 99.5, 150.0, true]]
+}
+```
+
+- `query_crop`, `photo_crop`: the parts that were compared, in pixels of each whole photo. Very thin boxes are widened, as in the search.
+- `matches`: pairs left after the ratio test. `inliers`: how many of them agree on one rotation, size and position.
+- `lines`: at most 80 matches, chosen at random: x and y in the user's photo after rotation, x and y in the catalogue photo, inlier or not.
+- A different garment can have inliers too. Do not present them as a proof.
+
 ## GET /photos/{path}
 
 The catalogue photo. Put the server address before `photo_url`: `http://127.0.0.1:8000` + `photo_url`. Only photos of the catalogue are served. Do not publish them: the dataset is for non-commercial research and education.
